@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- data: one link's entry from an inertials YAML file (origin, mass, inertia) -->
+  <xacro:macro name="franka_inertial" params="data">
+    <inertial>
+      <origin xyz="${data['origin']['xyz']}" rpy="${data['origin']['rpy']}"/>
+      <mass value="${data['mass']}"/>
+      <inertia ixx="${data['inertia']['xx']}" ixy="${data['inertia']['xy']}" ixz="${data['inertia']['xz']}"
+               iyy="${data['inertia']['yy']}" iyz="${data['inertia']['yz']}" izz="${data['inertia']['zz']}"/>
+    </inertial>
+  </xacro:macro>
+</robot>

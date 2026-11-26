@@ -1,0 +1,427 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="panda">
+  <!-- arm_id = prefix for all link/joint names, safety_distance = extra radius [m] added to collision shapes -->
+  
+  <xacro:include filename="$(find franka_description)/robots/inertial.xacro"/>
+  <xacro:property name="panda_inertials" value="${xacro.load_yaml('$(find franka_description)/robots/panda_arm_inertials.yaml')}"/>
+
+  <xacro:macro name="panda_arm" params="arm_id:='panda' safety_distance:=0">
+
+    <!-- ============================================================ -->
+    <!--  LINK 0  (base) -->
+    <!-- ============================================================ -->
+    <link name="${arm_id}_link0">
+      <!-- Visual -->
+      <visual>
+        <geometry>
+          <mesh filename="package://franka_description/meshes/visual/link0.dae"/>
+        </geometry>
+      </visual>
+
+      <!-- Inertia -->
+      <xacro:franka_inertial data="${panda_inertials['link0']}"/>
+
+      <!-- Collision -->
+      <collision>
+        <origin xyz="-0.075 0 0.06" rpy="0 ${pi/2} 0"/>
+        <geometry>
+          <cylinder radius="${0.06+safety_distance}" length="0.03" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="-0.06 0 0.06" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.06+safety_distance}" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="-0.09 0 0.06" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.06+safety_distance}" />
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- ============================================================ -->
+    <!--  LINK 1 -->
+    <!-- ============================================================ -->
+    <link name="${arm_id}_link1">
+      <!-- Visual -->
+      <visual>
+        <geometry>
+          <mesh filename="package://franka_description/meshes/visual/link1.dae"/>
+        </geometry>
+      </visual>
+
+      <!-- Inertia -->
+      <xacro:franka_inertial data="${panda_inertials['link1']}"/>
+
+      <!-- Collision -->
+      <collision>
+        <origin xyz="0 0 -0.1915" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${0.06+safety_distance}" length="0.2830" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0 -0.333" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.06+safety_distance}" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0 -0.05" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.06+safety_distance}" />
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- ============================================================ -->
+    <!--  JOINT 1  (revolute) : link0 to link1 -->
+    <!-- ============================================================ -->
+    <joint name="${arm_id}_joint1" type="revolute">
+      <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.7473" soft_upper_limit="2.7473"/>
+      <origin rpy="0 0 0" xyz="0 0 0.333"/>
+      <parent link="${arm_id}_link0"/>
+      <child link="${arm_id}_link1"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="87" lower="-2.7473" upper="2.7473" velocity="2.1750" acceleration="1.0"/>
+    </joint>
+
+    <!-- ============================================================ -->
+    <!--  LINK 2 -->
+    <!-- ============================================================ -->
+    <link name="${arm_id}_link2">
+      <!-- Visual -->
+      <visual>
+        <geometry>
+          <mesh filename="package://franka_description/meshes/visual/link2.dae"/>
+        </geometry>
+      </visual>
+
+      <!-- Inertia -->
+      <xacro:franka_inertial data="${panda_inertials['link2']}"/>
+
+      <!-- Collision -->
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${0.06+safety_distance}" length="0.12" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0 -0.06" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.06+safety_distance}" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0 0.06" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.06+safety_distance}" />
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- ============================================================ -->
+    <!--  JOINT 2  (revolute) : link1 to link2 -->
+    <!-- ============================================================ -->
+    <joint name="${arm_id}_joint2" type="revolute">
+      <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-1.6728" soft_upper_limit="1.6728"/>
+      <origin rpy="${-pi/2} 0 0" xyz="0 0 0"/>
+      <parent link="${arm_id}_link1"/>
+      <child link="${arm_id}_link2"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="87" lower="-1.6728" upper="1.6728" velocity="2.1750" acceleration="1.0"/>
+    </joint>
+
+    <!-- ============================================================ -->
+    <!--  LINK 3 -->
+    <!-- ============================================================ -->
+    <link name="${arm_id}_link3">
+      <!-- Visual -->
+      <visual>
+        <geometry>
+          <mesh filename="package://franka_description/meshes/visual/link3.dae"/>
+        </geometry>
+      </visual>
+
+      <!-- Inertia -->
+      <xacro:franka_inertial data="${panda_inertials['link3']}"/>
+
+      <!-- Collision -->
+      <collision>
+        <origin xyz="0 0 -0.145" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${0.06+safety_distance}" length="0.15" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0 -0.22" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.06+safety_distance}" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0 -0.07" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.06+safety_distance}" />
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- ============================================================ -->
+    <!--  JOINT 3  (revolute) : link2 to link3 -->
+    <!-- ============================================================ -->
+    <joint name="${arm_id}_joint3" type="revolute">
+      <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.7473" soft_upper_limit="2.7473"/>
+      <origin rpy="${pi/2} 0 0" xyz="0 -0.316 0"/>
+      <parent link="${arm_id}_link2"/>
+      <child link="${arm_id}_link3"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="87" lower="-2.7473" upper="2.7473" velocity="2.1750" acceleration="1.0"/>
+    </joint>
+
+    <!-- ============================================================ -->
+    <!--  LINK 4 -->
+    <!-- ============================================================ -->
+    <link name="${arm_id}_link4">
+      <!-- Visual -->
+      <visual>
+        <geometry>
+          <mesh filename="package://franka_description/meshes/visual/link4.dae"/>
+        </geometry>
+      </visual>
+
+      <!-- Inertia -->
+      <xacro:franka_inertial data="${panda_inertials['link4']}"/>
+
+      <!-- Collision -->
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${0.06+safety_distance}" length="0.12" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0 0.06" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.06+safety_distance}" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0 -0.06" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.06+safety_distance}" />
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- ============================================================ -->
+    <!--  JOINT 4  (revolute) : link3 to link4 -->
+    <!-- ============================================================ -->
+    <joint name="${arm_id}_joint4" type="revolute">
+      <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.9218" soft_upper_limit="-0.2198"/>
+      <origin rpy="${pi/2} 0 0" xyz="0.0825 0 0"/>
+      <parent link="${arm_id}_link3"/>
+      <child link="${arm_id}_link4"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="87" lower="-2.9218" upper="-0.2198" velocity="2.1750" acceleration="1.0"/>
+    </joint>
+
+    <!-- ============================================================ -->
+    <!--  LINK 5 -->
+    <!-- ============================================================ -->
+    <link name="${arm_id}_link5">
+      <!-- Visual -->
+      <visual>
+        <geometry>
+          <mesh filename="package://franka_description/meshes/visual/link5.dae"/>
+        </geometry>
+      </visual>
+
+      <!-- Inertia -->
+      <xacro:franka_inertial data="${panda_inertials['link5']}"/>
+
+      <!-- Collision -->
+      <collision>
+        <origin xyz="0 0 -0.26" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${0.06+safety_distance}" length="0.1" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0 -0.31" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.06+safety_distance}" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0 -0.21" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.06+safety_distance}" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0.08 -0.13" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${0.025+safety_distance}" length="0.14" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0.08 -0.06" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.025+safety_distance}" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0.08 -0.20" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.025+safety_distance}" />
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- ============================================================ -->
+    <!--  JOINT 5  (revolute) : link4 to link5 -->
+    <!-- ============================================================ -->
+    <joint name="${arm_id}_joint5" type="revolute">
+      <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.7473" soft_upper_limit="2.7473"/>
+      <origin rpy="${-pi/2} 0 0" xyz="-0.0825 0.384 0"/>
+      <parent link="${arm_id}_link4"/>
+      <child link="${arm_id}_link5"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="12" lower="-2.7473" upper="2.7473" velocity="2.6100" acceleration="1.0"/>
+    </joint>
+
+    <!-- ============================================================ -->
+    <!--  LINK 6 -->
+    <!-- ============================================================ -->
+    <link name="${arm_id}_link6">
+      <!-- Visual -->
+      <visual>
+        <geometry>
+          <mesh filename="package://franka_description/meshes/visual/link6.dae"/>
+        </geometry>
+      </visual>
+
+      <!-- Inertia -->
+      <xacro:franka_inertial data="${panda_inertials['link6']}"/>
+
+      <!-- Collision -->
+      <collision>
+        <origin xyz="0 0 -0.03" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${0.05+safety_distance}" length="0.08" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0 0.01" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.05+safety_distance}" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0 -0.07" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.05+safety_distance}" />
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- ============================================================ -->
+    <!--  JOINT 6  (revolute) : link5 to link6 -->
+    <!-- ============================================================ -->
+    <joint name="${arm_id}_joint6" type="revolute">
+      <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-0.0775" soft_upper_limit="3.6025"/>
+      <origin rpy="${pi/2} 0 0" xyz="0 0 0"/>
+      <parent link="${arm_id}_link5"/>
+      <child link="${arm_id}_link6"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="12" lower="-0.0775" upper="3.6025" velocity="2.6100" acceleration="1.0"/>
+    </joint>
+
+    <!-- ============================================================ -->
+    <!--  LINK 7 -->
+    <!-- ============================================================ -->
+    <link name="${arm_id}_link7">
+      <!-- Visual -->
+      <visual>
+        <geometry>
+          <mesh filename="package://franka_description/meshes/visual/link7.dae"/>
+        </geometry>
+      </visual>
+
+      <!-- Inertia -->
+      <xacro:franka_inertial data="${panda_inertials['link7']}"/>
+
+      <!-- Collision -->
+      <collision>
+        <origin xyz="0 0 0.01" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${0.04+safety_distance}" length="0.14" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0 0.08" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.04+safety_distance}"  />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 0 -0.06" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.04+safety_distance}"  />
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- ============================================================ -->
+    <!--  JOINT 7  (revolute) : link6 to link7 -->
+    <!-- ============================================================ -->
+    <joint name="${arm_id}_joint7" type="revolute">
+      <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.7473" soft_upper_limit="2.7473"/>
+      <origin rpy="${pi/2} 0 0" xyz="0.088 0 0"/>
+      <parent link="${arm_id}_link6"/>
+      <child link="${arm_id}_link7"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="12" lower="-2.7473" upper="2.7473" velocity="2.6100" acceleration="1.0"/>
+    </joint>
+
+    <!-- ============================================================ -->
+    <!--  LINK 8  (flange, collision only) -->
+    <!-- ============================================================ -->
+    <link name="${arm_id}_link8">
+
+      <!-- Collision -->
+      <collision>
+        <origin xyz="0.0424 0.0424 -0.0250" rpy="${pi} ${pi/2} ${pi/2}"/>
+        <geometry>
+          <cylinder radius="${0.03+safety_distance}"  length="0.01" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0.0424 0.0424 -0.02" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.03+safety_distance}"  />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0.0424 0.0424 -0.03" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${0.03+safety_distance}"  />
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- ============================================================ -->
+    <!--  JOINT 8  (fixed) : link7 to link8 -->
+    <!-- ============================================================ -->
+    <joint name="${arm_id}_joint8" type="fixed">
+      <origin rpy="0 0 0" xyz="0 0 0.107"/>
+      <parent link="${arm_id}_link7"/>
+      <child link="${arm_id}_link8"/>
+    </joint>
+  </xacro:macro>
+</robot>
