@@ -52,12 +52,13 @@ link4:
     rpy: 0 0 0
   mass: 2.2037
   inertia:
-    xx: 0.00784585566
+    # diagonal += 0.0015 so the tensor satisfies the triangle inequality (Gazebo rejects it otherwise)
+    xx: 0.00934585566
     xy: -0.00339591957
     xz: 0.00158704074
-    yy: 0.00649543136
+    yy: 0.00799543136
     yz: -0.00181477884
-    zz: 0.01003079917
+    zz: 0.01153079917
 link5:
   origin:
     xyz: -0.00005 0.03730 -0.09280
